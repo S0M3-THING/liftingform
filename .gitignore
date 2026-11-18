@@ -18,21 +18,7 @@ uploads/
 
 .pytest_cache/
 .coverage
-htmlcov/.venv/
-__pycache__/
-*.pyc
-.DS_Store
+htmlcov/
 
-.env
-
-uploads/*
 processed/*
 data/*
-
-*.mp4
-*.mov
-*.avi
-
-.pytest_cache/
-.vscode/
-.idea/
