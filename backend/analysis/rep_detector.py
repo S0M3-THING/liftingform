@@ -27,6 +27,8 @@ def smooth_signal(
 
     kernel = np.ones(window) / window
 
+    # "same" preserves signal length but uses implicit zeros beyond the ends,
+    # so boundary angles can be lower than the observed samples.
     return np.convolve(
         signal,
         kernel,
@@ -69,11 +71,14 @@ def detect_repetitions(
 
     repetitions = []
 
+    # Separate down/up thresholds provide hysteresis: crossing the descent
+    # threshold alone does not complete a repetition.
     state = "standing"
 
     start_index = None
     bottom_index = None
 
+    # Duration is measured in signal samples, not seconds or video timestamps.
     for i, angle in enumerate(signal):
 
         if np.isnan(angle):
