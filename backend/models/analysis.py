@@ -17,6 +17,8 @@ class AnalysisResult:
 
     score: float
 
+    # Each result owns its collections; shared mutable defaults would leak
+    # metrics or recommendations between separate video analyses.
     metrics: Dict[str, Any] = field(
         default_factory=dict
     )
@@ -31,6 +33,8 @@ class AnalysisResult:
 
     def to_dict(self):
 
+        # Round into a separate mapping so presentation does not overwrite
+        # the original metric precision retained on this result.
         formatted_metrics = {}
 
         for key, value in self.metrics.items():
@@ -59,6 +63,7 @@ class AnalysisResult:
 
             "metrics": formatted_metrics,
 
+            # Convert Issue dataclasses into plain response fields explicitly.
             "issues": [
                 {
                     "type": issue.type,
