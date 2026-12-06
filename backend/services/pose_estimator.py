@@ -30,6 +30,8 @@ class PoseEstimator:
             cv2.CAP_PROP_FPS
         )
 
+        # Missing FPS uses an assumed rate; derived times are approximate
+        # rather than timestamps measured from the video stream.
         if fps <= 0:
             fps = 30.0
 
@@ -62,6 +64,7 @@ class PoseEstimator:
             if not success:
                 break
 
+            # OpenCV decodes BGR pixels; the pose processor receives RGB.
             rgb = cv2.cvtColor(
                 frame,
                 cv2.COLOR_BGR2RGB
@@ -69,6 +72,8 @@ class PoseEstimator:
 
             result = self.pose.process(rgb)
 
+            # Only detected poses enter this list. Original frame numbers preserve
+            # gaps, so pose_frames positions are not always video-frame indices.
             if result.pose_landmarks:
 
                 landmarks = []
