@@ -8,6 +8,7 @@ ALLOWED_EXTENSIONS = {
     ".avi"
 }
 
+# The limit is 100 MiB in bytes, although the error message uses MB.
 MAX_FILE_SIZE = (
     100 * 1024 * 1024
 )
@@ -71,6 +72,8 @@ def validate_video(video_path):
             "Could not determine video FPS."
         )
 
+    # Duration is estimated from container metadata, not measured by decoding
+    # every frame; a positive FPS is required to avoid division by zero.
     duration = frame_count / fps
 
     cap.release()
