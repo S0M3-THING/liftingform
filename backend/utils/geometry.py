@@ -36,6 +36,8 @@ def calculate_angle(point_a, point_b, point_c):
     norm_ba = np.linalg.norm(ba)
     norm_bc = np.linalg.norm(bc)
 
+    # Coincident points leave one ray with no direction, so the angle is
+    # unavailable rather than a measured zero-degree angle.
     if norm_ba == 0 or norm_bc == 0:
         return None
 
@@ -43,6 +45,8 @@ def calculate_angle(point_a, point_b, point_c):
         norm_ba * norm_bc
     )
 
+    # Floating-point rounding can push the normalized dot product just
+    # outside [-1, 1], where arccos would otherwise return NaN.
     cosine_angle = np.clip(
         cosine_angle,
         -1.0,
