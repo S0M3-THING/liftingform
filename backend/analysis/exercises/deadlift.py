@@ -40,6 +40,8 @@ class DeadliftAnalyzer:
                 ]
             )
 
+        # Presence of side-view data is the only check implemented here.
+        # This fixed placeholder score does not measure the supplied poses.
         metrics["technique"] = 75.0
 
         return AnalysisResult(
