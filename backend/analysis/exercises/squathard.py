@@ -153,6 +153,8 @@ class SquatAnalyzer:
         knee_signal
     ):
 
+        # Both insufficient-sample paths use 100 as a neutral default; this
+        # does not establish consistency when fewer than two depths exist.
         if len(repetitions) < 2:
 
             return {
@@ -179,6 +181,8 @@ class SquatAnalyzer:
                 "depth_variation": 0
             }
 
+        # Depth variation is the population standard deviation of knee
+        # angles in degrees at the detected bottoms, not a distance.
         variation = float(
             np.std(depths)
         )
