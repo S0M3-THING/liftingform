@@ -34,6 +34,8 @@ class BenchPressAnalyzer:
                 ]
             )
 
+        # Side-view presence is the only check implemented here; the fixed
+        # score does not measure technique from the supplied pose frames.
         return AnalysisResult(
             exercise="bench_press",
             score=75,
